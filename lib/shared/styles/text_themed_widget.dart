@@ -8,7 +8,7 @@ class TextThemedWidget extends StatelessWidget {
   });
 
   final String content;
-  final TextStyle Function(BuildContext)? styleBuilder;
+  final TextStyle? Function(BuildContext)? styleBuilder;
 
   factory TextThemedWidget.titleMedium(
     String content, {
@@ -18,7 +18,7 @@ class TextThemedWidget extends StatelessWidget {
       content,
       key: key,
       styleBuilder: (context) =>
-          Theme.of(context).textTheme.titleMedium!,
+          Theme.of(context).textTheme.titleMedium,
     );
   }
 
@@ -30,7 +30,7 @@ class TextThemedWidget extends StatelessWidget {
       content,
       key: key,
       styleBuilder: (context) =>
-          Theme.of(context).textTheme.headlineMedium!,
+          Theme.of(context).textTheme.headlineMedium,
     );
   }
 
@@ -43,7 +43,7 @@ class TextThemedWidget extends StatelessWidget {
 
       key: key,
       styleBuilder: (context) =>
-          Theme.of(context).textTheme.bodyMedium!,
+          Theme.of(context).textTheme.bodyMedium,
     );
   }
 

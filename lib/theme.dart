@@ -57,22 +57,30 @@ ThemeData Function() buildPrimaryTheme = () {
 
     textTheme: TextTheme(
       titleMedium: GoogleFonts.unifrakturMaguntia(
-        fontSize: 18,
+        fontSize: 30,
         letterSpacing: 4,
         fontWeight: FontWeight.bold,
       ),
 
       headlineMedium: GoogleFonts.cinzelDecorative(
-        fontSize: 16,
-        letterSpacing: 6,
-        fontWeight: FontWeight.w200,
+        fontSize: 18,
+        letterSpacing: 2,
+        fontWeight: FontWeight.bold,
       ),
 
       bodyMedium: GoogleFonts.cinzelDecorative(
         fontSize: 14,
-        letterSpacing: 8,
-        fontWeight: FontWeight.normal,
+        letterSpacing: 1,
+        fontWeight: FontWeight.w800,
       ),
+    ),
+
+    cardTheme: CardThemeData(
+      color: AppColor.secondaryColor.withValues(alpha: 0.2),
+      surfaceTintColor: Colors.transparent,
+      elevation: 8,
+      shape: RoundedRectangleBorder(),
+      margin: EdgeInsets.only(bottom: 20),
     ),
   );
 };

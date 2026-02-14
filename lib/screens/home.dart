@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:idle_rpg/shared/styles/styled_button.dart';
 import 'package:idle_rpg/shared/styles/text_themed_widget.dart';
+import 'package:idle_rpg/shared/widgets/character_card.dart';
+import 'package:idle_rpg/theme.dart';
 
 class Home extends StatefulWidget {
   const Home({super.key});
@@ -10,8 +13,19 @@ class Home extends StatefulWidget {
 class _Home extends State<Home> {
   @override
   Widget build(BuildContext context) {
-    return (Scaffold(
-      appBar: AppBar(title: Text("Idle RPG")),
+    final List characters = [
+      "rem",
+      "sem",
+      "gem",
+      "hem",
+      "vem",
+      "nem",
+      "tem",
+    ];
+    return Scaffold(
+      appBar: AppBar(
+        title: TextThemedWidget.titleMedium("Idle RPG"),
+      ),
 
       body: SizedBox.expand(
         child: Container(
@@ -20,22 +34,27 @@ class _Home extends State<Home> {
             mainAxisAlignment:
                 MainAxisAlignment.spaceBetween,
             children: [
-              TextThemedWidget.titleMedium(
-                "Character List",
+              Expanded(
+                child: ListView.builder(
+                  // scrollDirection: Axis.horizontal,
+                  itemCount: characters.length,
+                  itemBuilder: (_, index) {
+                    return (CharacterCard(
+                      content: characters[index],
+                    ));
+                  },
+                ),
               ),
-              TextThemedWidget.headlineMedium(
-                "Character List",
-              ),
-              TextThemedWidget.bodyMedium("Character List"),
-              FilledButton(
-                onPressed: () =>
-                    print("Pressend something"),
-                child: Text("Create New Character"),
+              StyledButton(
+                onPressed: () => print(
+                  "Hello There create a new character",
+                ),
+                buttonText: "Create a new character",
               ),
             ],
           ),
         ),
       ),
-    ));
+    );
   }
 }
